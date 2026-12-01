@@ -1,0 +1,68 @@
+{
+  "time": 1796128352.5038,
+  "fingerprint": {
+    "python": "3.12.16",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu_count": 12,
+    "node_hash": "f936c64eb2f9",
+    "time": 1796128352.5038,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 2050",
+      "driver": "610.88",
+      "memory": "4096 MiB",
+      "uuid_hash": "738d71fb1aef"
+    },
+    "torch": "2.10.0+cu128",
+    "torch_cuda": "12.8",
+    "torch_hip": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "capability": [
+      8,
+      6
+    ],
+    "cudnn": 91002,
+    "mps_available": false
+  },
+  "ray_version": "2.60.1",
+  "workers": 4,
+  "parcel_count": 6000,
+  "warmup": 1,
+  "multiprocessing": {
+    "startup_s": 1.6391303000000335,
+    "work_seconds": [
+      1.251580300000569,
+      1.1291055000001506,
+      1.0555034999997588
+    ],
+    "work_median_s": 1.1291055000001506,
+    "per_worker": [
+      1525,
+      1447,
+      1481,
+      1547
+    ],
+    "processed_once": 6000,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "ray": {
+    "startup_s": 7.8836529000000155,
+    "work_seconds": [
+      0.9659804000002623,
+      1.0108596000000034,
+      1.0962830999997095
+    ],
+    "work_median_s": 1.0108596000000034,
+    "per_worker": [
+      1525,
+      1447,
+      1481,
+      1547
+    ],
+    "processed_once": 6000,
+    "missing": 0,
+    "duplicates": 0
+  }
+}
