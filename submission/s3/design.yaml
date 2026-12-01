@@ -1,0 +1,53 @@
+app:
+  name: "Phân loại ảnh kiện hàng bằng ResNet-18"
+  one_line: "Camera tại trạm phân loại gửi ảnh cắt sẵn và nhận nhãn kiện hàng để định tuyến."
+load:
+  peak_rps: 1000
+  peak_to_avg: 2
+  slo_p95_ms: 200
+  assumption_why: "Giả định mở rộng từ 1 lên 100 camera, tối đa 10 ảnh mỗi giây mỗi camera, một ảnh mỗi request và tải trung bình bằng nửa peak."
+tiers:
+  - name: preprocessing
+    kind: Deployment
+    bound: cpu
+    load_share: 1.0
+    per_replica_rps: 6607.439778968966
+    target_util: 0.7
+    replicas_peak: 1
+    replicas_min: 1
+    latency_s: 0.000156787583333274
+    in_flight: 0.156787583333274
+    cold_start_s: 1.0  # Giả định, chưa đo.
+    scale_signal: cpu
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: inference
+    kind: Deployment
+    bound: gpu
+    load_share: 1.0
+    per_replica_rps: 2439.9658599984764
+    target_util: 0.7
+    replicas_peak: 1
+    replicas_min: 1
+    latency_s: 0.00754473  # Mean forward có trọng số theo số ảnh mỗi batch.
+    in_flight: 7.54473
+    cold_start_s: 0.5288215999999011
+    scale_signal: queue_depth
+    gpu: {type: "NVIDIA GeForce RTX 2050", per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 2439.9658599984764, T_cold_s: 0.5288215999999011}
+  from_s2: {queue_policy_p95_wait_s: 1, cpu_policy_p95_wait_s: 131}
+cost:
+  gpu_hour_usd: 0.50  # Đơn giá giả định cho kịch bản.
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 24
+  usd_per_1k_requests: 0.0002777778
+failure_modes:
+  - what: "Camera gửi ảnh lỗi hoặc không giải mã được."
+    detect: "Kiểm tra ảnh trước inference và đếm số ảnh lỗi theo camera."
+    respond: "Ghi log, bỏ qua ảnh lỗi và tiếp tục xử lý các ảnh còn lại."
+  - what: "Yêu cầu dồn trong hàng đợi trước inference."
+    detect: "Theo dõi số yêu cầu đang chờ và thời gian chờ. HPA dùng mục tiêu 32 yêu cầu trên mỗi replica."
+    respond: "Giới hạn lượng yêu cầu đầu vào hoặc tăng worker nếu còn đủ tài nguyên."
+  - what: "Worker inference không nạp được model khi khởi động."
+    detect: "Kiểm tra model khi khởi động, theo dõi lỗi nạp và trạng thái readiness."
+    respond: "Giữ pod chưa Ready, ghi log, thử lại với số lần giới hạn và cảnh báo nếu vẫn lỗi."
