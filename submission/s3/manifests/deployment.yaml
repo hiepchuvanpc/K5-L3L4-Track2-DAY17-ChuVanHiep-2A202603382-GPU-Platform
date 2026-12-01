@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-inference
+spec:
+  selector:
+    matchLabels:
+      app: parcel-inference
+  template:
+    metadata:
+      labels:
+        app: parcel-inference
+    spec:
+      containers:
+        - name: inference
+          # Publish the serving image before applying these design manifests.
+          image: parcel-inference:resnet18-fp16
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: MODEL_PATH
+              value: /models/model.pt
+            - name: MAX_BATCH_SIZE
+              value: "64"
+            - name: MAX_BATCH_WAIT_MS
+              value: "30"
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1Gi
+            limits:
+              nvidia.com/gpu: 1
+              memory: 2Gi
+          # The serving image must return success only after loading and warming the model.
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 1
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+      volumes:
+        - name: model
+          persistentVolumeClaim:
+            claimName: parcel-model
+            readOnly: true

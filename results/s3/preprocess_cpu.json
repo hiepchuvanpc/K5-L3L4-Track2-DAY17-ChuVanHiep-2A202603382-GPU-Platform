@@ -1,0 +1,40 @@
+{
+  "workload": "64x64 PIL resize, tensor conversion, and normalization of decoded CIFAR images",
+  "workers": 1,
+  "torch_threads": 1,
+  "requests_per_repeat": 2000,
+  "warmup_requests": 100,
+  "repeat_seconds": [
+    0.3474768999999469,
+    0.3026890999999523,
+    0.29055949999974473
+  ],
+  "median_rps": 6607.439778968966,
+  "mean_latency_s": 0.000156787583333274,
+  "time": 1796127890.7765906,
+  "fingerprint": {
+    "python": "3.12.16",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu_count": 12,
+    "node_hash": "f936c64eb2f9",
+    "time": 1796127890.777591,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 2050",
+      "driver": "610.88",
+      "memory": "4096 MiB",
+      "uuid_hash": "738d71fb1aef"
+    },
+    "torch": "2.10.0+cu128",
+    "torch_cuda": "12.8",
+    "torch_hip": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "capability": [
+      8,
+      6
+    ],
+    "cudnn": 91002,
+    "mps_available": false
+  }
+}

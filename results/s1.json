@@ -1,0 +1,11 @@
+{
+  "source": "bench_infer-fp16.json",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "valid": true,
+  "X_gpu_img_s": 2439.9658599984764,
+  "batch": 64,
+  "p50_ms": 7.6395000000957225,
+  "p95_ms": 10.520509999946626,
+  "T_cold_s": 0.5288215999999011,
+  "time": 1796127788.578704
+}
